@@ -84,6 +84,33 @@
   margin-top: 1.25rem;
 }
 
+.caseStudy {
+  display: grid;
+  gap: 0.6rem;
+  max-width: 62ch;
+  margin: 0.75rem 0 0;
+}
+
+.caseLabel {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e0a04a;
+}
+
+.caseText {
+  margin: 0.2rem 0 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #c9ccc4;
+}
+
+.caseStudy + .pill {
+  margin-top: 0.9rem;
+}
+
 .list,
 .bullets {
   margin: 0.5rem 0 0;
