@@ -13,6 +13,7 @@ import Guitar from '../features/interactive-guitar/Guitar.astro';
 import StringNav from '../features/interactive-guitar/StringNav.astro';
 import ProfilePanel from '../features/profile/ProfilePanel.astro';
 import { getCvSize } from '../features/profile/cv-file';
+import { OG_HEIGHT, OG_WIDTH } from '../features/share-card/og-size';
 import {
   currentRole,
   cv,
@@ -32,6 +33,9 @@ import { DownloadIcon } from '../shared/icons';
 import styles from '../styles/home.module.css';
 
 const canonical: string = new URL(BASE, Astro.site).href;
+// Built by src/pages/og/[lang].png.ts. Social crawlers need an absolute URL.
+const ogImage: string = new URL(assetUrl('og/en.png'), Astro.site).href;
+const ogImageAlt: string = `${displayName}, ${currentRole.title} at ${currentRole.company}, ${homeLocation.city}`;
 const cvSize: string = getCvSize();
 // The photo sits under a 75% dark layer, so moderate quality is invisible.
 // getImage() URLs already include the base path.
@@ -67,13 +71,22 @@ const person: string = JSON.stringify({
     <meta name="description" content={description} />
     <title>{pageTitle}</title>
     <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={assetUrl('favicon.svg')} />
+    <link rel="apple-touch-icon" href={assetUrl('apple-touch-icon.png')} />
     <meta property="og:type" content="profile" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content={String(OG_WIDTH)} />
+    <meta property="og:image:height" content={String(OG_HEIGHT)} />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
     <script type="application/ld+json" set:html={person} />
     {
       import.meta.env.PROD && (

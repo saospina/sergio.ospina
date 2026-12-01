@@ -21,11 +21,12 @@ Personal site for Antonio Ospina. One static Astro 7 page (needs Node ≥ 22.23;
 
 ## Architecture
 
-- `src/pages/index.astro` is the only page; it wires three features under `src/features/`:
+- `src/pages/index.astro` is the only page; it wires the features under `src/features/`:
   - `interactive-guitar/` — inline SVG guitar, GSAP motion (`guitar-motion.ts`), links and pluck wiring (`guitar-nav.ts`)
   - `audio-experience/` — Web Audio engine + controls. MP3 samples (`public/audio/guitar/string-N.mp3`) are **not committed** (dir holds only `.gitkeep`), so `SAMPLES_ENABLED` in `sources.ts` is `false` and nothing is fetched; plucks are synthesized (`fallbackFrequency`). Set it to `true` only after adding all six files. Audio must never autoplay and the experience must work without it.
   - `profile/` — all copy and data live in `profile.ts` (`currentRole` and `homeLocation` feed the headline and the JSON-LD); string index → section mapping is `getSectionByStringIndex`. `ProfilePanel.astro` renders the shared section shell; per-section content lives in `sections/*Extras.astro`, mapped by section id.
   - `site-notice/` — the "Under construction" banner at the top of the page (hidden in print).
+  - `share-card/` — build-time link preview: `og-card.ts` renders the 1200×630 card with satori (text becomes paths) and sharp, served by `src/pages/og/[lang].png.ts`. satori sizes boxes content-box, so do not pad the root. The favicon is `public/favicon.svg`; `src/pages/apple-touch-icon.png.ts` rasterizes it.
 - `src/shared/` holds cross-feature helpers: `assetUrl()` / `BASE` (`asset-url.ts`), inline SVG icons (`icons.ts`), and `prefersReducedMotion()` (`motion.ts`). Build public asset URLs with `assetUrl()`.
 - Astro 7 defaults to `compressHTML: 'jsx'`: whitespace that spans a line break between inline elements is dropped. Write `{' '}` where a space must survive (see `SiteNotice.astro`).
 - Landing chrome stays in `src/styles/home.module.css`. Do not add a UI framework.
@@ -36,8 +37,9 @@ Personal site for Antonio Ospina. One static Astro 7 page (needs Node ≥ 22.23;
 
 ## Content
 
-- Public name is Antonio Ospina. Links are LinkedIn, GitHub, and Medium, plus the WhatsApp CTA (`whatsapp` in `profile.ts`, username `ospinasa.music`). Do not publish an email or phone number.
+- Public name is Antonio Ospina. Links are LinkedIn and GitHub, plus the WhatsApp CTA (`whatsapp` in `profile.ts`, username `ospinasa.music`). Do not publish an email or phone number.
 - The CV PDF is `public/cv/antonio-ospina-cv.pdf` (committed; the build fails if it is missing). It must not contain an email or phone number. Bump `cv.updated` in `profile.ts` when the file changes.
+- Selected Work entries are case studies (`challenge`, `approach`, `outcome`, optional `link`): Experience says what and when, Selected Work says how and why, About says who. Do not repeat a story across them. Outcome metrics are not published yet; `TODO(metric)` comments mark where they go. Never invent numbers.
 - Keep the existing gtag snippet (`G-V3TGD1L0Z4`).
 - The EPAM Frontend Developer role ends Jan 2026, when Frontend Tech Lead starts. Do not mark both Present.
 

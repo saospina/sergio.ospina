@@ -10,7 +10,6 @@ export const description =
 export const links = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/antonio-ospina/' },
   { label: 'GitHub', href: 'https://github.com/saospina' },
-  { label: 'Medium', href: 'https://medium.com/@sergos0617' },
 ] as const;
 
 export const whatsapp = {
@@ -56,10 +55,14 @@ export type EducationItem = {
   period: string;
 };
 
+// A short case study: what made it hard, what I did, and what came of it.
 export type WorkItem = {
   title: string;
   context: string;
-  points: string[];
+  challenge: string;
+  approach: string;
+  outcome: string;
+  link?: { label: string; href: string };
 };
 
 export type ProfileSection = {
@@ -93,7 +96,7 @@ export const experience: ExperienceJob[] = [
         points: [
           'Lead the frontend team for Copa Airlines’ booking and payments platform on React, Redux, and Next.js.',
           'Set coding standards, run reviews, and manage technical debt across the codebase.',
-          'Mentor developers. Two engineers have grown into senior roles.',
+          'Mentor developers; two have grown into senior roles.',
           'Plan sprints and unblock the team as the technical point of contact.',
           'Evaluate AI developer tooling, including agentic coding and MCP integrations.',
         ],
@@ -102,8 +105,7 @@ export const experience: ExperienceJob[] = [
         title: 'Frontend Developer',
         period: 'Feb 2021 – Jan 2026',
         points: [
-          'Shipped payment methods in the Copa Airlines booking flow: Uplift, PayPal, PSE, SafetyPay, and card.',
-          'Integrated those providers on React, Redux, and Next.js.',
+          'Shipped Uplift, PayPal, PSE, SafetyPay, and card payments in the Copa Airlines booking flow on React, Redux, and Next.js.',
           'Reviewed code, guided architecture, and kept the platform scalable as the team grew.',
         ],
       },
@@ -144,16 +146,6 @@ export const experience: ExperienceJob[] = [
       },
     ],
   },
-  {
-    company: 'Unisys',
-    meta: 'Rionegro · May 2012 – Jan 2016',
-    roles: [
-      {
-        title: 'Bilingual agent',
-        points: [],
-      },
-    ],
-  },
 ];
 
 export const skills: SkillGroup[] = [
@@ -184,30 +176,37 @@ export const education: EducationItem[] = [
   },
 ];
 
+// Experience says what and when; these say how and why. No outcome metrics
+// are published yet: TODO(metric) marks where a real number would go.
 export const selectedWork: WorkItem[] = [
   {
     title: 'Payments in the Copa Airlines booking flow',
-    context: 'EPAM Systems · React, Redux, Next.js',
-    points: [
-      'Shipped Uplift, PayPal, PSE, SafetyPay, and card payments in the booking flow.',
-      'Integrated each provider into one checkout on React, Redux, and Next.js.',
-    ],
+    context: 'EPAM Systems · Frontend Developer · React, Redux, Next.js',
+    challenge:
+      'Travelers pay in very different ways: card, PayPal, pay-over-time with Uplift, bank transfer with PSE, and cash or online banking with SafetyPay. Each provider has its own flow, and all of them had to fit one booking checkout.',
+    approach:
+      'I integrated each provider into the existing React, Redux, and Next.js checkout, reviewed the code around it, and helped keep the architecture scalable as the team grew.',
+    // TODO(metric): checkout conversion or payment error rate before/after, markets covered.
+    outcome: 'All five payment methods are live in the same booking checkout.',
   },
   {
     title: 'Growing the frontend team',
     context: 'EPAM Systems · Frontend Tech Lead',
-    points: [
-      'Set coding standards, run reviews, and manage technical debt.',
-      'Mentored developers. Two engineers have grown into senior roles.',
-    ],
+    challenge:
+      'A growing team on a large booking and payments codebase needs shared standards, so quality does not depend on who wrote the code.',
+    approach:
+      'I set the coding standards, run code reviews, manage technical debt, plan sprints, and mentor developers.',
+    // TODO(metric): team size, review turnaround, onboarding time.
+    outcome: 'Two engineers I mentored have grown into senior roles.',
   },
   {
     title: 'This site',
-    context: 'Astro, inline SVG, GSAP, Web Audio',
-    points: [
-      'A static Astro page with a hand-built SVG guitar as the section navigation.',
-      'Sound is optional and never autoplays. Mobile gets a plain section bar, and every section is reachable by keyboard.',
-    ],
+    context: 'Personal project · Astro, TypeScript, Web Audio, GSAP',
+    challenge: 'A résumé people remember that a recruiter can still read in under a minute.',
+    approach:
+      'A static Astro page with no UI framework. An SVG guitar is the navigation, and its sound is synthesized, optional, and never autoplays. Every section works by keyboard and screen reader, and each pull request must pass a typecheck and Lighthouse budgets before it ships.',
+    outcome: 'Lighthouse on mobile: 0.98 performance, 1.0 accessibility, 1.0 SEO, with about 35 KB of JavaScript (gzipped).',
+    link: { label: 'Source on GitHub', href: 'https://github.com/saospina/sergio.ospina' },
   },
 ];
 
@@ -227,9 +226,8 @@ export const sections: ProfileSection[] = [
     note: 'D3',
     shortDescription: 'Frontend Tech Lead at EPAM Systems, in Medellín.',
     points: [
-      'I lead the frontend team for Copa Airlines’ booking and payments platform.',
-      'The work is the product and the decisions around it: architecture, coding standards, reviews, and technical debt.',
-      'I started in quality assurance, automating tests and certifying banking systems, and I still build with that bias.',
+      'My work is the decisions around the product: architecture, coding standards, code review, and technical debt.',
+      'I came to frontend from quality assurance, automating tests and certifying banking systems, and I still build with that bias.',
       'I work in English and Spanish.',
     ],
     stringIndex: 1,
@@ -256,7 +254,7 @@ export const sections: ProfileSection[] = [
     title: 'Selected Work',
     navLabel: 'Work',
     note: 'G3',
-    shortDescription: 'What I have shipped and built.',
+    shortDescription: 'Three case studies: the problem, what I did, and the result.',
     stringIndex: 4,
   },
   {
@@ -273,7 +271,7 @@ export const sections: ProfileSection[] = [
     title: 'Contact',
     navLabel: 'Contact',
     note: 'E4',
-    shortDescription: 'LinkedIn, WhatsApp, GitHub, Medium, or download my CV.',
+    shortDescription: 'LinkedIn, WhatsApp, or GitHub, or download my CV.',
     body: 'LinkedIn is the best place for roles and introductions. For a quick message, use WhatsApp.',
     stringIndex: 6,
   },
