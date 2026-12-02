@@ -1,11 +1,11 @@
 export const displayName = 'Antonio Ospina';
 
 // Current role and location. The headline and the JSON-LD Person both read these.
-export const currentRole = { title: 'Frontend Tech Lead', company: 'EPAM Systems' } as const;
+export const currentRole = { title: 'Tech Lead', company: 'EPAM Systems' } as const;
 export const homeLocation = { city: 'Medellín', country: 'Colombia', countryCode: 'CO' } as const;
 
 export const description =
-  'Frontend Tech Lead at EPAM Systems. React, Next.js, and React Native for airline booking and payments.';
+  'Tech Lead at EPAM Systems. React, Next.js, and React Native for airline booking and payments.';
 
 export const links = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/antonio-ospina/' },
@@ -78,7 +78,7 @@ export type ProfileSection = {
 
 export const headline = `${currentRole.title} · ${currentRole.company} · ${homeLocation.city}, ${homeLocation.country}`;
 
-export const pageTitle = 'Antonio Ospina — Frontend Tech Lead (React, Next.js)';
+export const pageTitle = 'Antonio Ospina — Tech Lead (React, Next.js)';
 
 export const tagline =
   'I lead frontend engineering for Copa Airlines’ booking and payments platform. 10+ years in software, from QA automation to tech leadership.';
@@ -91,7 +91,7 @@ export const experience: ExperienceJob[] = [
     meta: 'Colombia · Mar 2020 – Present',
     roles: [
       {
-        title: 'Frontend Tech Lead',
+        title: 'Tech Lead',
         period: 'Jan 2026 – Present',
         points: [
           'Lead the frontend team for Copa Airlines’ booking and payments platform on React, Redux, and Next.js.',
@@ -191,7 +191,7 @@ export const selectedWork: WorkItem[] = [
   },
   {
     title: 'Growing the frontend team',
-    context: 'EPAM Systems · Frontend Tech Lead',
+    context: 'EPAM Systems · Tech Lead',
     challenge:
       'A growing team on a large booking and payments codebase needs shared standards, so quality does not depend on who wrote the code.',
     approach:
@@ -224,7 +224,7 @@ export const sections: ProfileSection[] = [
     title: 'About Me',
     navLabel: 'About',
     note: 'D3',
-    shortDescription: 'Frontend Tech Lead at EPAM Systems, in Medellín.',
+    shortDescription: 'Tech Lead at EPAM Systems, in Medellín.',
     points: [
       'My work is the decisions around the product: architecture, coding standards, code review, and technical debt.',
       'I came to frontend from quality assurance, automating tests and certifying banking systems, and I still build with that bias.',
@@ -237,7 +237,7 @@ export const sections: ProfileSection[] = [
     title: 'Experience',
     navLabel: 'Experience',
     note: 'A2',
-    shortDescription: 'Six years at EPAM: QA Engineer, then Frontend Developer, now Frontend Tech Lead.',
+    shortDescription: 'Six years at EPAM: QA Engineer, then Frontend Developer, now Tech Lead.',
     stringIndex: 2,
   },
   {

@@ -41,7 +41,7 @@ Personal site for Antonio Ospina. One static Astro 7 page (needs Node ≥ 22.23;
 - The CV PDF is `public/cv/antonio-ospina-cv.pdf` (committed; the build fails if it is missing). It must not contain an email or phone number. Bump `cv.updated` in `profile.ts` when the file changes.
 - Selected Work entries are case studies (`challenge`, `approach`, `outcome`, optional `link`): Experience says what and when, Selected Work says how and why, About says who. Do not repeat a story across them. Outcome metrics are not published yet; `TODO(metric)` comments mark where they go. Never invent numbers.
 - Keep the existing gtag snippet (`G-V3TGD1L0Z4`).
-- The EPAM Frontend Developer role ends Jan 2026, when Frontend Tech Lead starts. Do not mark both Present.
+- The EPAM Frontend Developer role ends Jan 2026, when Tech Lead starts. Do not mark both Present.
 
 ## Analytics
 
