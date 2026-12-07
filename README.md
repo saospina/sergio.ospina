@@ -44,6 +44,6 @@ npm run preview   # serve dist/
 
 ## Quality and deploy
 
-- Every PR into `master` must pass **Typecheck and build** and **Lighthouse** (accessibility, SEO, performance and CLS budgets in `lighthouserc.json`).
+- Every PR into `main` must pass **Typecheck and build** and **Lighthouse** (accessibility, SEO, performance and CLS budgets in `lighthouserc.json`).
 - Dependabot opens grouped weekly updates for npm and GitHub Actions.
-- Merging a PR into `master` deploys to GitHub Pages (`.github/workflows/deploy.yml`). Nothing deploys from other branches or from direct pushes.
+- Merging a PR into `main` deploys to GitHub Pages (`.github/workflows/deploy.yml`). Nothing deploys from other branches or from direct pushes.

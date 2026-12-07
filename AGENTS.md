@@ -8,15 +8,15 @@ Personal site for Antonio Ospina. One static Astro 7 page (needs Node ≥ 22.23;
 - `npm run check` — `astro check` (strict TypeScript, including `.astro` files)
 - `npm run build` — production build; run after every change
 - `npm run preview` — serve `dist/`
-- Deploy (`.github/workflows/deploy.yml`) runs **only when a PR is merged into `master`**. The trigger is the push that the merge creates, and the `merged-pr` job skips any commit that is not a merged PR's `merge_commit_sha` (the `Master` ruleset also requires PRs). No `workflow_dispatch`. Then `build` uploads the Pages artifact and `deploy` publishes it. Keeping them separate avoids a race where `deploy-pages` cannot find the artifact. Uses Node 24 and `npm ci`; keep `package-lock.json` in sync.
-- CI (`.github/workflows/ci.yml`) runs on every PR into `master`: `Typecheck and build` and `Lighthouse` (thresholds and the GA block list in `lighthouserc.json`; reports are a run artifact). Both are required status checks on the `Master` ruleset, so keep those job names stable. `pull_request` is fine there because it never touches Pages.
+- Deploy (`.github/workflows/deploy.yml`) runs **only when a PR is merged into `main`**. The trigger is the push that the merge creates, and the `merged-pr` job skips any commit that is not a merged PR's `merge_commit_sha` (the `Main` ruleset also requires PRs). No `workflow_dispatch`. Then `build` uploads the Pages artifact and `deploy` publishes it. Keeping them separate avoids a race where `deploy-pages` cannot find the artifact. Uses Node 24 and `npm ci`; keep `package-lock.json` in sync.
+- CI (`.github/workflows/ci.yml`) runs on every PR into `main`: `Typecheck and build` and `Lighthouse` (thresholds and the GA block list in `lighthouserc.json`; reports are a run artifact; the `@lhci/cli` version is `LHCI_VERSION` in `ci.yml`, cached across runs and not bumped by Dependabot). Both are required status checks on the `Main` ruleset, so keep those job names stable. `pull_request` is fine there because it never touches Pages.
 - Dependabot (`.github/dependabot.yml`) opens weekly grouped minor/patch PRs for npm and Actions, with a 7-day cooldown; majors come as separate PRs. Majors of `typescript` (blocked by `@astrojs/check`'s peer range) and `@types/node` (pinned to the CI Node version) are ignored.
-- Do not switch the deploy trigger to `pull_request` (its `refs/pull/<n>/merge` ref is rejected by the `github-pages` environment, which only allows `master`) or back to `pull_request_target` (GitHub restricts it on public repos from 2026-12-02).
+- Do not switch the deploy trigger to `pull_request` (its `refs/pull/<n>/merge` ref is rejected by the `github-pages` environment, which only allows `main`) or back to `pull_request_target` (GitHub restricts it on public repos from 2026-12-02).
 - If only `deploy` fails, use "Re-run failed jobs": it reuses the existing artifact. "Re-run all jobs" uploads a second `github-pages` artifact to the same run and `deploy-pages` then fails with "Multiple artifacts"; delete the old one first (`gh api -X DELETE repos/saospina/sergio.ospina/actions/artifacts/<id>`).
 
 ## Deploy
 
-- GitHub Pages project site. The branch is `master`, not `main`.
+- GitHub Pages project site. The branch is `main` (renamed from `master` on 2026-12-07; GitHub redirects the old name). Old clones: `git branch -m master main && git fetch origin && git branch -u origin/main main && git remote set-head origin -a`.
 - `astro.config.mjs` sets `site` to `https://saospina.github.io` and `base` to `/sergio.ospina`. Root-absolute paths (`/img/...`) 404 in production. Prefix public assets with `import.meta.env.BASE_URL`. Build canonical URLs with `new URL(import.meta.env.BASE_URL, Astro.site)`.
 
 ## Architecture
