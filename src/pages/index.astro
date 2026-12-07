@@ -22,14 +22,14 @@ import {
   guitarCaption,
   headline,
   homeLocation,
-  linkedIn,
   links,
   pageTitle,
   tagline,
+  whatsapp,
 } from '../features/profile/profile';
 import SiteNotice from '../features/site-notice/SiteNotice.astro';
 import { BASE, assetUrl } from '../shared/asset-url';
-import { DownloadIcon } from '../shared/icons';
+import { DownloadIcon, WhatsAppIcon } from '../shared/icons';
 import styles from '../styles/home.module.css';
 
 const canonical: string = new URL(BASE, Astro.site).href;
@@ -134,17 +134,19 @@ const person: string = JSON.stringify({
                 <span class={styles.ctaMeta}>PDF · {cvSize}</span>
               </a>
             </li>
-            <li><a
+            <li>
+              <a
                 class={styles.cta}
-                href={linkedIn.href}
+                href={whatsapp.href}
                 target="_blank"
                 rel="noreferrer"
-                data-track="social"
-                data-track-label={linkedIn.label}
+                data-track="lead"
                 data-track-location="hero"
               >
-                {linkedIn.label}
-              </a></li>
+                <Fragment set:html={WhatsAppIcon} />
+                {whatsapp.ctaLabel}
+              </a>
+            </li>
             <li><a class={styles.cta} href="#contact" data-track="cta" data-track-label="contact">Contact</a></li>
           </ul>
         </header>
