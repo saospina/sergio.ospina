@@ -40,7 +40,7 @@ if rel == ".github/workflows/deploy.yml":
     if has_pr or not has_push:
         emit(
             permissionDecision="deny",
-            permissionDecisionReason="deploy.yml deploys on push to master (the merge commit). Do not switch to "
+            permissionDecisionReason="deploy.yml deploys on push to main (the merge commit). Do not switch to "
             "pull_request (refs/pull/<n>/merge is rejected by the github-pages environment) or "
             "pull_request_target (restricted on public repos from 2026-12-02). See AGENTS.md.",
         )

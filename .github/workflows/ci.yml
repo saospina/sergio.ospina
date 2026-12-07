@@ -1,10 +1,10 @@
 name: CI
 
-# Checks every PR into master before it can be merged. Deploy stays in
-# deploy.yml (push to master); this workflow never touches Pages.
+# Checks every PR into main before it can be merged. Deploy stays in
+# deploy.yml (push to main); this workflow never touches Pages.
 on:
   pull_request:
-    branches: [master]
+    branches: [main]
 
 permissions:
   contents: read
