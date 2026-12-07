@@ -27,7 +27,7 @@ jobs:
           node-version: 24
           cache: npm
 
-      - run: npm ci
+      - run: npm ci --prefer-offline --no-audit --no-fund
 
       - name: Typecheck (astro check)
         run: npm run check
@@ -38,6 +38,9 @@ jobs:
   lighthouse:
     name: Lighthouse
     runs-on: ubuntu-latest
+    env:
+      # Pinned here (Dependabot does not see it). Also keys the npx cache below.
+      LHCI_VERSION: 0.16.1
     steps:
       - uses: actions/checkout@v7
         with:
@@ -48,14 +51,22 @@ jobs:
           node-version: 24
           cache: npm
 
-      - run: npm ci
+      - run: npm ci --prefer-offline --no-audit --no-fund
 
       - run: npm run build
 
       # Thresholds and the GA block list live in lighthouserc.json. Reports are
       # written to disk and attached to the run, never uploaded publicly.
+      # setup-node only caches lockfile deps, so without this npx downloads
+      # @lhci/cli on every run (~8s).
+      - name: Cache Lighthouse CI
+        uses: actions/cache@v6
+        with:
+          path: ~/.npm/_npx
+          key: lhci-${{ env.LHCI_VERSION }}-${{ runner.os }}
+
       - name: Run Lighthouse CI
-        run: npx --yes @lhci/cli@0.16.1 autorun
+        run: npx --yes "@lhci/cli@$LHCI_VERSION" autorun
 
       - name: Upload Lighthouse reports
         if: always()
