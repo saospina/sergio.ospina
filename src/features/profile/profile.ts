@@ -14,6 +14,7 @@ export const links = [
 
 export const whatsapp = {
   label: 'Message me on WhatsApp',
+  ctaLabel: 'WhatsApp',
   handle: 'ospinasa.music',
   href: 'https://wa.me/ospinasa.music',
 } as const;
@@ -25,11 +26,6 @@ export const cv = {
   fileName: 'Antonio-Ospina-CV.pdf',
   updated: 'Nov 2026',
 } as const;
-
-export type ProfileLink = (typeof links)[number];
-
-// The hero CTA links straight to LinkedIn, the first entry in links.
-export const linkedIn: ProfileLink = links[0];
 
 export type ExperienceRole = {
   title: string;
