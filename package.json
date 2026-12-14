@@ -10,17 +10,17 @@
     "check": "astro check"
   },
   "dependencies": {
-    "@fontsource/inter": "^5.3.0",
-    "@fontsource/jetbrains-mono": "^5.3.0",
-    "@fontsource/space-grotesk": "^5.3.0",
-    "astro": "^7.4.13",
+    "@fontsource/inter": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/space-grotesk": "^5.3.1",
+    "astro": "^7.4.14",
     "gsap": "^3.15.1",
     "web-vitals": "^6.2.3"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@types/node": "^26.6.11",
-    "satori": "^0.64.1",
+    "satori": "^0.64.3",
     "sharp": "^0.35.6",
     "typescript": "^5.9.3"
   },
